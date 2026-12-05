@@ -1,0 +1,368 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101010">
+<title>ANVAYA | 3D Printing Studio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:#101010;color:#f5f2ed;font-family:'DM Sans',sans-serif}
+:root{--gold:#c6a36b;--gold2:#e2c99b;--muted:#aaa49a;--black:#101010}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+button{font:inherit}
+.announcement{background:#c6a36b;color:#111;text-align:center;padding:9px;font-size:10px;letter-spacing:2px;font-weight:700}
+header{height:82px;padding:0 8%;display:flex;align-items:center;justify-content:space-between;background:#101010;border-bottom:1px solid #ffffff16;position:sticky;top:0;z-index:100}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:52px;height:52px;border-radius:50%;overflow:hidden;border:1px solid #c6a36b}
+.logo img{width:100%;height:100%;object-fit:cover}
+.brand strong{display:block;font-size:19px;letter-spacing:3px;color:var(--gold2)}
+.brand small{display:block;color:#999;font-size:8px;letter-spacing:2px;margin-top:4px}
+nav{display:flex;align-items:center;gap:30px;font-size:11px;color:#d0cbc3}
+nav a:hover{color:var(--gold)}
+.nav-btn{border:1px solid var(--gold);padding:12px 19px;color:var(--gold2)}
+.menu-toggle{display:none;background:none;border:1px solid #ffffff40;width:42px;height:42px;cursor:pointer}
+.menu-toggle span{display:block;width:19px;height:2px;background:var(--gold);margin:5px auto}
+.hero{min-height:650px;padding:90px 9%;display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center;background:radial-gradient(ellipse at 80% 40%,#30271d 0%,#151515 42%,#101010 75%);position:relative}
+.eyebrow,.kicker{font-size:10px;letter-spacing:3px;color:var(--gold);font-weight:700}
+h1,h2,h3{font-family:'Playfair Display',serif;font-weight:500}
+h1{font-size:clamp(52px,6vw,83px);line-height:1.04;margin:25px 0}
+h1 em,h2 em{color:var(--gold);font-style:normal}
+.hero-copy p,.about-copy p,.contact p{font-size:14px;line-height:1.9;color:#aaa49a;max-width:460px}
+.actions{display:flex;gap:15px;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:15px;padding:15px 23px;font-size:11px;font-weight:700;transition:.25s}
+.btn:hover{transform:translateY(-3px)}
+.btn-gold{background:var(--gold);color:#111}
+.btn-outline{border:1px solid #8c7652;color:var(--gold2)}
+.hero-meta{margin-top:50px;color:#827b70;font-size:10px;letter-spacing:1px}
+.hero-meta span{color:var(--gold);margin-right:8px}
+.hero-visual{position:relative;max-width:490px;margin:auto;width:100%}
+.hero-image{height:450px;border:1px solid #9c8053;overflow:hidden;position:relative}
+.hero-image img{width:100%;height:100%;object-fit:cover}
+.hero-image:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0009,transparent 55%)}
+.hero-caption{position:absolute;bottom:24px;left:24px;z-index:2}
+.hero-caption small{font-size:9px;letter-spacing:3px;color:var(--gold2)}
+.hero-caption h3{font-size:26px;margin-top:6px}
+.hero-number{position:absolute;right:-25px;top:25px;background:#c6a36b;color:#111;padding:15px;font-size:10px;letter-spacing:2px;writing-mode:vertical-rl}
+section{scroll-margin-top:85px}
+.section{padding:95px 9%}
+.intro{text-align:center;background:#171717}
+.intro h2,.section-heading h2,.about-copy h2,.contact h2{font-size:clamp(38px,4.5vw,57px);line-height:1.15;margin:18px 0}
+.intro p{max-width:650px;margin:auto;color:#aaa49a;font-size:13px;line-height:1.9}
+.section-heading{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:38px}
+.section-heading h2{margin-bottom:0}
+.small-link{color:var(--gold);font-size:11px;border-bottom:1px solid #806b48;padding-bottom:5px}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.service{border:1px solid #ffffff20;padding:32px 25px;min-height:220px;background:linear-gradient(145deg,#1b1b1b,#121212);transition:.3s}
+.service:hover{border-color:var(--gold);transform:translateY(-5px)}
+.service-icon{font-size:29px;color:var(--gold);margin-bottom:22px}
+.service h3{font-size:22px;margin-bottom:12px}
+.service p{font-size:12px;line-height:1.8;color:#999}
+.service-no{font-size:9px;color:#71644f;letter-spacing:2px;margin-top:20px}
+.work{background:#171717}
+.work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.work-card{position:relative;height:300px;overflow:hidden;background:#252525}
+.work-card img{height:100%;width:100%;object-fit:cover;transition:.5s}
+.work-card:hover img{transform:scale(1.07)}
+.work-card:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000d,transparent 65%)}
+.work-info{position:absolute;bottom:20px;left:20px;z-index:2}
+.work-info small{font-size:9px;letter-spacing:2px;color:var(--gold2)}
+.work-info h3{font-size:23px;margin-top:5px}
+.work-note{font-size:10px;color:#928b80;margin-top:25px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:9%;align-items:center}
+.about-image{height:410px;overflow:hidden;border:1px solid #8b7048}
+.about-image img{width:100%;height:100%;object-fit:cover}
+.about-copy p{margin-bottom:16px}
+.about-points{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
+.point{border-top:1px solid #725c3b;padding-top:13px}
+.point b{display:block;color:var(--gold2);font-size:12px}
+.point small{font-size:10px;color:#888;margin-top:5px;display:block}
+.process{background:#171717}
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.step{border-top:1px solid #806b48;padding-top:20px}
+.step span{font-size:11px;color:var(--gold)}
+.step h3{font-size:21px;margin:14px 0 9px}
+.step p{font-size:11px;color:#999;line-height:1.8}
+.contact{text-align:center;background:radial-gradient(ellipse at center,#332719,#171411 55%,#101010);padding:95px 7%}
+.contact h2{font-size:clamp(45px,6vw,70px)}
+.contact p{margin:0 auto 28px}
+.contact .btn{margin:0 auto}
+.contact-note{display:block;margin-top:28px;color:#8d806e;font-size:10px;letter-spacing:1px}
+footer{padding:35px 9%;background:#090909;border-top:1px solid #ffffff17;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.footer-brand{display:flex;align-items:center;gap:12px}
+.footer-brand .logo{width:43px;height:43px}
+.footer-brand b{letter-spacing:2px;color:var(--gold2);font-size:15px}
+.footer-brand small{display:block;font-size:8px;color:#888;letter-spacing:1px;margin-top:4px}
+footer p,footer>a{font-size:10px;color:#999}
+footer>a{color:var(--gold)}
+.copyright{width:100%;font-size:9px;color:#68645d;border-top:1px solid #ffffff16;padding-top:18px}
+@media(max-width:800px){
+header{padding:0 5%}
+nav{gap:17px}
+.hero{padding:75px 7%;gap:4%}
+.hero-image{height:360px}
+.section{padding:75px 7%}
+.work-card{height:240px}
+}
+@media(max-width:650px){
+header{height:72px}
+.logo{width:45px;height:45px}
+.brand strong{font-size:16px}
+.menu-toggle{display:block}
+nav{display:none;position:absolute;top:71px;left:0;right:0;background:#111;padding:15px 7% 25px;flex-direction:column;align-items:stretch;gap:0}
+nav.open{display:flex}
+nav a{padding:15px 0;border-bottom:1px solid #ffffff16}
+nav .nav-btn{text-align:center;margin-top:14px;padding:13px}
+.hero{grid-template-columns:1fr;padding:60px 7%;gap:40px}
+h1{font-size:60px}
+.hero-image{height:350px}
+.section{padding:65px 7%}
+.intro h2,.section-heading h2,.about-copy h2{font-size:42px}
+.section-heading{align-items:flex-start;flex-direction:column}
+.services{grid-template-columns:1fr}
+.service{min-height:190px}
+.work-grid{grid-template-columns:1fr 1fr}
+.work-card{height:210px}
+.work-card:last-child{grid-column:span 2}
+.about{grid-template-columns:1fr;gap:35px}
+.about-image{height:310px}
+.process-grid{grid-template-columns:1fr 1fr;gap:28px 15px}
+.contact{padding:75px 7%}
+footer{padding:30px 7%}
+footer p{width:100%;order:3}
+.copyright{order:4}
+}
+@media(max-width:380px){
+.work-card{height:170px}
+.work-info{left:12px;bottom:12px}
+.work-info h3{font-size:18px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="announcement">ANVAYA 3D PRINTING STUDIO · PRECISION & CREATIVITY</div>
+
+<header>
+<a class="brand" href="#home">
+<div class="logo">
+<img alt="ANVAYA logo" src="data:image/jpeg;base64,LOGO_BASE64">
+</div>
+<span>
+<strong>ANVAYA</strong>
+<small>3D PRINTING STUDIO</small>
+</span>
+</a>
+
+<button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+<span></span><span></span>
+</button>
+
+<nav id="mainNav">
+<a href="#home">Home</a>
+<a href="#services">Services</a>
+<a href="#work">Our Work</a>
+<a href="#about">About</a>
+<a class="nav-btn" href="https://www.instagram.com/anvaya3dcreation/" target="_blank">Get a Quote ↗</a>
+</nav>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+<div class="hero-copy">
+<div class="eyebrow">✦ PRECISION MEETS CREATIVITY</div>
+<h1>Ideas into<br><em>reality.</em></h1>
+<p>From creative concepts to real-world creations. ANVAYA brings your ideas to life with custom 3D printing, prototypes and detailed designs.</p>
+
+<div class="actions">
+<a class="btn btn-gold" href="#services">Explore Services ↗</a>
+<a class="btn btn-outline" href="#work">View Our Work</a>
+</div>
+
+<div class="hero-meta"><span>✦</span> CUSTOM 3D PRINTING · PROTOTYPING · DESIGN</div>
+</div>
+
+<div class="hero-visual">
+<div class="hero-image">
+<img src="https://images.unsplash.com/photo-1631556097152-c39479bbff02?auto=format&fit=crop&w=1000&q=85" alt="3D printed creative object">
+<div class="hero-caption">
+<small>MADE WITH PRECISION</small>
+<h3>Built from imagination.</h3>
+</div>
+</div>
+<div class="hero-number">ANVAYA · 3D STUDIO</div>
+</div>
+</section>
+
+<section class="intro section">
+<div class="kicker">WELCOME TO ANVAYA</div>
+<h2>Not just printed.<br><em>Made possible.</em></h2>
+<p>We turn ideas into physical creations through custom 3D printing. Whether you have a design ready or just an idea in mind, we're here to help bring it to life.</p>
+</section>
+
+<section class="section" id="services">
+<div class="section-heading">
+<div>
+<div class="kicker">WHAT WE CREATE</div>
+<h2>Our <em>services</em></h2>
+</div>
+<a class="small-link" href="https://www.instagram.com/anvaya3dcreation/" target="_blank">Ask about a project ↗</a>
+</div>
+
+<div class="services">
+<article class="service">
+<div class="service-icon">◇</div>
+<h3>Custom 3D Printing</h3>
+<p>Turn your ideas, designs and concepts into real objects made just the way you imagine.</p>
+<div class="service-no">01 / CUSTOM CREATIONS</div>
+</article>
+
+<article class="service">
+<div class="service-icon">⌘</div>
+<h3>Prototypes</h3>
+<p>Bring your product concepts to life with physical prototypes for testing and development.</p>
+<div class="service-no">02 / PRODUCT DEVELOPMENT</div>
+</article>
+
+<article class="service">
+<div class="service-icon">✧</div>
+<h3>Creative Models</h3>
+<p>Unique models, miniatures and creative objects designed to make your ideas stand out.</p>
+<div class="service-no">03 / CREATIVE DESIGNS</div>
+</article>
+</div>
+</section>
+
+<section class="section work" id="work">
+<div class="section-heading">
+<div>
+<div class="kicker">A LOOK AT OUR CREATIONS</div>
+<h2>Ideas made <em>real.</em></h2>
+</div>
+<a class="small-link" href="https://www.instagram.com/anvaya3dcreation/" target="_blank">See Instagram ↗</a>
+</div>
+
+<div class="work-grid">
+<article class="work-card">
+<img src="https://images.unsplash.com/photo-1631556097152-c39479bbff02?auto=format&fit=crop&w=700&q=85" alt="3D printed design">
+<div class="work-info"><small>CREATIVE DESIGN</small><h3>Custom Models</h3></div>
+</article>
+
+<article class="work-card">
+<img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=700&q=85" alt="Abstract model design">
+<div class="work-info"><small>DESIGN & DETAIL</small><h3>Unique Creations</h3></div>
+</article>
+
+<article class="work-card">
+<img src="https://images.unsplash.com/photo-1614728263952-84ea256f9679?auto=format&fit=crop&w=700&q=85" alt="Creative sculptural object">
+<div class="work-info"><small>MADE TO INSPIRE</small><h3>Art & Models</h3></div>
+</article>
+</div>
+<p class="work-note">More creations and project updates are available on our Instagram page.</p>
+</section>
+
+<section class="section about" id="about">
+<div class="about-image">
+<img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1000&q=85" alt="Creative workshop">
+</div>
+
+<div class="about-copy">
+<div class="kicker">ABOUT THE STUDIO</div>
+<h2>Creativity has<br><em>no limits.</em></h2>
+<p>ANVAYA is a 3D printing studio built around one simple idea: every great creation starts with an idea.</p>
+<p>We focus on custom printing, prototypes and creative designs, helping turn concepts into objects you can actually hold.</p>
+
+<div class="about-points">
+<div class="point"><b>Custom Made</b><small>Designed around your idea</small></div>
+<div class="point"><b>Creative Focus</b><small>Ideas brought to life</small></div>
+<div class="point"><b>Detailed Work</b><small>Care in every creation</small></div>
+<div class="point"><b>Made for You</b><small>Projects that feel personal</small></div>
+</div>
+</div>
+</section>
+
+<section class="section process">
+<div class="section-heading">
+<div>
+<div class="kicker">HOW IT WORKS</div>
+<h2>Your idea, <em>our process.</em></h2>
+</div>
+</div>
+
+<div class="process-grid">
+<div class="step">
+<span>01 — DISCUSS</span>
+<h3>Share your idea</h3>
+<p>Tell us what you want to create and share your reference or design.</p>
+</div>
+<div class="step">
+<span>02 — PLAN</span>
+<h3>Get a quote</h3>
+<p>We discuss the details, requirements and project pricing with you.</p>
+</div>
+<div class="step">
+<span>03 — CREATE</span>
+<h3>We print it</h3>
+<p>Your project moves into the creation process after confirmation.</p>
+</div>
+<div class="step">
+<span>04 — DELIVER</span>
+<h3>Ready to go</h3>
+<p>Your finished creation is prepared for collection or delivery.</p>
+</div>
+</div>
+</section>
+
+<section class="contact" id="contact">
+<div class="kicker">HAVE AN IDEA?</div>
+<h2>Let's create<br><em>something amazing.</em></h2>
+<p>Have a design, a concept or just an idea? Send us a message. We'd love to hear about your project.</p>
+<a class="btn btn-gold" href="https://www.instagram.com/anvaya3dcreation/" target="_blank">DM Us on Instagram ↗</a>
+<small class="contact-note">ANVAYA · 3D PRINTING STUDIO</small>
+</section>
+
+</main>
+
+<footer>
+<a class="footer-brand" href="#home">
+<div class="logo">
+<img alt="ANVAYA logo" src="data:image/jpeg;base64,LOGO_BASE64">
+</div>
+<span><b>ANVAYA</b><small>3D PRINTING STUDIO</small></span>
+</a>
+<p>Turning Ideas Into Reality.</p>
+<a href="https://www.instagram.com/anvaya3dcreation/" target="_blank">Instagram ↗</a>
+<div class="copyright">© <span id="year"></span> ANVAYA 3D CREATION. All rights reserved.</div>
+</footer>
+
+<script>
+const toggle=document.getElementById("menuToggle");
+const nav=document.getElementById("mainNav");
+
+toggle.addEventListener("click",()=>{
+  const opened=nav.classList.toggle("open");
+  toggle.setAttribute("aria-expanded",String(opened));
+});
+
+nav.querySelectorAll("a").forEach(link=>{
+  link.addEventListener("click",()=>{
+    nav.classList.remove("open");
+    toggle.setAttribute("aria-expanded","false");
+  });
+});
+
+document.getElementById("year").textContent=new Date().getFullYear();
+</script>
+
+</body>
+</html>
